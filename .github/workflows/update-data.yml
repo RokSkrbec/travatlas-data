@@ -2,10 +2,13 @@ name: Update data
 
 # Every game world renews its map.sql at its own midnight, so check every 3 hours.
 # Unchanged worlds are skipped (same file hash), so extra runs are cheap.
+# GitHub sometimes skips scheduled runs, so a Claude routine also pushes an empty commit to main as a backup.
 on:
   schedule:
     - cron: '23 */3 * * *'
   workflow_dispatch: {}
+  push:
+    branches: [main]
 
 permissions:
   contents: write   # to force-push the data branch
